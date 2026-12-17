@@ -218,6 +218,11 @@
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
           </svg>
         </button>
+        <button class="icon-btn" id="btn-notes-top" aria-label="Ir a mis notas de este libro" title="Notas del libro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </button>
         <button class="icon-btn" id="btn-immersive-top" aria-label="Modo lectura inmersivo" title="Ocultar barra">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
@@ -341,6 +346,82 @@
             </button>
             <button type="button" class="bookmark-action-btn primary" id="btn-save-bookmark">
               🔖 Poner separador aquí
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. MIS NOTAS DECORABLES DEL LIBRO -->
+        <section class="book-notes-section" id="book-notes-section">
+          <div class="notes-header-row">
+            <div>
+              <span class="notes-kicker">Diario de lectura</span>
+              <h2 class="notes-heading">Mis notas sobre este libro</h2>
+            </div>
+            <span class="notes-saved-badge" id="notes-saved-badge">Guardado</span>
+          </div>
+
+          <div class="note-paper-card" id="note-paper-card" data-note-theme="royal" data-note-font="serif">
+            <div class="note-paper-top">
+              <span class="note-sticker-display" id="note-sticker-display">✨</span>
+              <span class="note-paper-book" id="note-paper-book">Libro 1</span>
+            </div>
+            <textarea
+              id="book-note-textarea"
+              class="note-textarea"
+              rows="5"
+              maxlength="1200"
+              placeholder="Escribe aquí lo que sentiste, lo que estás pensando o cualquier idea sobre esta historia…"
+            ></textarea>
+            <div class="note-paper-footer">
+              <span id="note-date-label">Tu espacio personal</span>
+              <span>Los Libros Yomi</span>
+            </div>
+          </div>
+
+          <!-- Controles de decoración -->
+          <div class="note-decor-controls">
+            <div class="decor-group">
+              <span class="decor-label">Papel y color</span>
+              <div class="note-theme-swatches" id="note-theme-swatches">
+                <button type="button" class="note-swatch active" data-note-theme="royal" title="Púrpura Real"></button>
+                <button type="button" class="note-swatch" data-note-theme="parchment" title="Pergamino Dorado"></button>
+                <button type="button" class="note-swatch" data-note-theme="rose" title="Rosa Encantada"></button>
+                <button type="button" class="note-swatch" data-note-theme="emerald" title="Bosque Esmeralda"></button>
+                <button type="button" class="note-swatch" data-note-theme="midnight" title="Noche Estrellada"></button>
+                <button type="button" class="note-swatch" data-note-theme="ivory" title="Marfil Clásico"></button>
+              </div>
+            </div>
+
+            <div class="decor-group">
+              <span class="decor-label">Sticker</span>
+              <div class="note-sticker-picker" id="note-sticker-picker">
+                <button type="button" class="sticker-btn active" data-sticker="✨">✨</button>
+                <button type="button" class="sticker-btn" data-sticker="💜">💜</button>
+                <button type="button" class="sticker-btn" data-sticker="🥀">🥀</button>
+                <button type="button" class="sticker-btn" data-sticker="👑">👑</button>
+                <button type="button" class="sticker-btn" data-sticker="🌙">🌙</button>
+                <button type="button" class="sticker-btn" data-sticker="🔥">🔥</button>
+                <button type="button" class="sticker-btn" data-sticker="💌">💌</button>
+                <button type="button" class="sticker-btn" data-sticker="📖">📖</button>
+              </div>
+            </div>
+
+            <div class="decor-group">
+              <span class="decor-label">Estilo de letra</span>
+              <div class="note-font-picker" id="note-font-picker">
+                <button type="button" class="note-font-btn active" data-note-font="serif">Editorial</button>
+                <button type="button" class="note-font-btn" data-note-font="display">Cuento</button>
+                <button type="button" class="note-font-btn" data-note-font="sans">Moderna</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-share-row">
+            <button type="button" class="btn-primary note-share-btn" id="btn-share-note-image">
+              📤 Compartir nota como tarjeta
+            </button>
+            <button type="button" class="btn-secondary note-copy-btn" id="btn-share-note-text">
+              Copiar texto
             </button>
           </div>
         </section>

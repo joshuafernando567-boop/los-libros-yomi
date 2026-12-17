@@ -1,4 +1,4 @@
-const CACHE_NAME = 'los-libros-yomi-v2';
+const CACHE_NAME = 'los-libros-yomi-v3';
 const CORE_ASSETS = [
   './',
   './index.html',

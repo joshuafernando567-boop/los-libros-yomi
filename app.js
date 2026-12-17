@@ -14,6 +14,7 @@
     readingProgress: 'wattpad_regalo_reading_progress_v2',
     bookmarks: 'wattpad_regalo_bookmarks_v1',
     favorites: 'wattpad_regalo_favorites_v1',
+    bookNotes: 'wattpad_regalo_book_notes_v1',
     letterSeen: 'wattpad_regalo_letter_seen_v1',
     bannerDismissed: 'wattpad_regalo_banner_dismissed'
   };
@@ -94,6 +95,18 @@
 
   const chapterPillsNav = document.getElementById('chapter-pills-nav');
   const chaptersContainer = document.getElementById('chapters-container');
+
+  // Notas decorables por libro
+  const btnNotesTop = document.getElementById('btn-notes-top');
+  const bookNotesSection = document.getElementById('book-notes-section');
+  const notePaperCard = document.getElementById('note-paper-card');
+  const noteStickerDisplay = document.getElementById('note-sticker-display');
+  const notePaperBook = document.getElementById('note-paper-book');
+  const bookNoteTextarea = document.getElementById('book-note-textarea');
+  const noteDateLabel = document.getElementById('note-date-label');
+  const notesSavedBadge = document.getElementById('notes-saved-badge');
+  const btnShareNoteImage = document.getElementById('btn-share-note-image');
+  const btnShareNoteText = document.getElementById('btn-share-note-text');
 
   const btnPrevBook = document.getElementById('btn-prev-book');
   const btnNextBook = document.getElementById('btn-next-book');
@@ -705,6 +718,8 @@
         ? `<img src="${escapeHtml(book.coverImage)}" alt="Portada ${escapeHtml(book.title)}" loading="lazy" />`
         : '';
       const bmTag = bm ? `<span class="bookmark-mini-tag">🔖 Pág. ${bm.pageIndex + 1}</span>` : '';
+    const hasNote = Boolean((getBookNotesMap()[book.id]?.text || '').trim());
+    const noteTag = hasNote ? `<span class="bookmark-mini-tag">📝 Nota</span>` : '';
 
       card.innerHTML = `
         <div class="book-cover" style="background: ${book.coverGradient};">
@@ -722,6 +737,7 @@
           <div class="book-card-meta">
             <span class="song-mini-tag">♪ ${escapeHtml(book.song.title)}</span>
             ${bmTag}
+            ${noteTag}
           </div>
           ${pct > 0 ? `
             <div class="book-progress-row">
@@ -812,6 +828,7 @@
     songNote.textContent = book.song.note;
     updateMusicUI();
     updateBookmarkBar();
+    loadBookNoteUI(book);
 
     if (index > 0) {
       btnPrevBook.disabled = false;
@@ -1070,6 +1087,218 @@
   }
 
   // =========================================================
+  // NOTAS DECORABLES Y COMPARTIBLES POR LIBRO
+  // =========================================================
+  function getBookNotesMap() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.bookNotes) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function saveBookNotesMap(map) {
+    localStorage.setItem(STORAGE_KEYS.bookNotes, JSON.stringify(map));
+  }
+
+  function getNoteDataForBook(bookId) {
+    const entry = getBookNotesMap()[bookId] || {};
+    return {
+      text: entry.text || '',
+      theme: entry.theme || 'royal',
+      font: entry.font || 'serif',
+      sticker: entry.sticker || '✨',
+      updatedAt: entry.updatedAt || 'Tu espacio personal'
+    };
+  }
+
+  function applyNoteDecorUI(note) {
+    if (!notePaperCard) return;
+    notePaperCard.setAttribute('data-note-theme', note.theme);
+    notePaperCard.setAttribute('data-note-font', note.font);
+    if (noteStickerDisplay) noteStickerDisplay.textContent = note.sticker;
+
+    document.querySelectorAll('.note-swatch').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.noteTheme === note.theme);
+    });
+    document.querySelectorAll('.sticker-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sticker === note.sticker);
+    });
+    document.querySelectorAll('.note-font-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.noteFont === note.font);
+    });
+  }
+
+  function loadBookNoteUI(book) {
+    if (!book || !bookNoteTextarea) return;
+    const note = getNoteDataForBook(book.id);
+    if (notePaperBook) notePaperBook.textContent = `Libro ${book.number} · ${book.title}`;
+    bookNoteTextarea.value = note.text;
+    if (noteDateLabel) noteDateLabel.textContent = note.updatedAt;
+    if (notesSavedBadge) notesSavedBadge.textContent = note.text.trim() ? 'Guardado' : 'Sin notas aún';
+    applyNoteDecorUI(note);
+  }
+
+  function persistCurrentNote(partial = {}) {
+    const book = books[currentBookIndex];
+    if (!book) return;
+    const map = getBookNotesMap();
+    const prev = getNoteDataForBook(book.id);
+    const nowLabel = new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+    const next = {
+      text: partial.text !== undefined ? partial.text : (bookNoteTextarea ? bookNoteTextarea.value : prev.text),
+      theme: partial.theme || prev.theme,
+      font: partial.font || prev.font,
+      sticker: partial.sticker || prev.sticker,
+      updatedAt: `Editado · ${nowLabel}`
+    };
+    map[book.id] = next;
+    saveBookNotesMap(map);
+    applyNoteDecorUI(next);
+    if (noteDateLabel) noteDateLabel.textContent = next.updatedAt;
+    if (notesSavedBadge) notesSavedBadge.textContent = next.text.trim() ? 'Guardado ✓' : 'Sin notas aún';
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    const paragraphs = text.split('\n');
+    let curY = y;
+    let linesDrawn = 0;
+    for (const para of paragraphs) {
+      const words = para.split(' ');
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          curY += lineHeight;
+          linesDrawn += 1;
+          line = words[i];
+          if (linesDrawn >= maxLines) return;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+        linesDrawn += 1;
+        if (linesDrawn >= maxLines) return;
+      }
+    }
+  }
+
+  function buildNoteImageBlob(book, note) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+
+    const palettes = {
+      royal: ['#2d1457', '#562891', '#f9f3ff', '#f3c86a'],
+      parchment: ['#fbf0d9', '#edd8ad', '#342412', '#b88128'],
+      rose: ['#4b1535', '#8f2d56', '#fff2f6', '#f6c3d0'],
+      emerald: ['#103b31', '#1e6b52', '#eefcf6', '#a7e8cc'],
+      midnight: ['#0d1326', '#1f2e57', '#eef4ff', '#f3c86a'],
+      ivory: ['#ffffff', '#f5f0ff', '#211c29', '#6c35a7']
+    };
+    const [c1, c2, fg, accent] = palettes[note.theme] || palettes.royal;
+
+    const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Marco ornamental
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(48, 48, 984, 1254);
+
+    // Sticker y encabezado
+    ctx.font = '84px serif';
+    ctx.fillStyle = fg;
+    ctx.fillText(note.sticker, 96, 165);
+
+    ctx.font = '700 32px Georgia, serif';
+    ctx.fillStyle = accent;
+    ctx.fillText(`LIBRO ${book.number} · ${book.title.toUpperCase()}`, 96, 240);
+
+    // Cuerpo de la nota
+    const fontFamily = note.font === 'sans' ? 'Arial, sans-serif' : 'Georgia, serif';
+    ctx.font = `40px ${fontFamily}`;
+    ctx.fillStyle = fg;
+    const bodyText = note.text.trim() || 'Mis pensamientos sobre esta historia…';
+    wrapCanvasText(ctx, bodyText, 96, 340, 888, 60, 14);
+
+    // Pie de tarjeta
+    ctx.font = 'italic 28px Georgia, serif';
+    ctx.fillStyle = accent;
+    ctx.fillText('✦ Los Libros Yomi · Diario de lectura', 96, 1245);
+
+    return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  }
+
+  async function shareCurrentNoteAsImage() {
+    const book = books[currentBookIndex];
+    if (!book) return;
+    const note = getNoteDataForBook(book.id);
+    if (!note.text.trim()) {
+      bookNoteTextarea.focus();
+      if (notesSavedBadge) notesSavedBadge.textContent = 'Escribe una nota primero';
+      return;
+    }
+
+    try {
+      const blob = await buildNoteImageBlob(book, note);
+      const file = new File([blob], `nota-yomi-libro-${book.number}.png`, { type: 'image/png' });
+      const shareText = `${note.sticker} Mi nota sobre "${book.title}" (Los Libros Yomi):\n\n${note.text}`;
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: `Nota · ${book.title}`,
+          text: shareText,
+          files: [file]
+        });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `nota-yomi-libro-${book.number}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    } catch {
+      // Cancelado por el usuario o no soportado
+    }
+  }
+
+  async function shareCurrentNoteAsText() {
+    const book = books[currentBookIndex];
+    if (!book) return;
+    const note = getNoteDataForBook(book.id);
+    if (!note.text.trim()) {
+      bookNoteTextarea.focus();
+      if (notesSavedBadge) notesSavedBadge.textContent = 'Escribe una nota primero';
+      return;
+    }
+    const text = `${note.sticker} Nota de "${book.title}" (Los Libros Yomi):\n\n${note.text}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        if (btnShareNoteText) {
+          const prev = btnShareNoteText.textContent;
+          btnShareNoteText.textContent = '¡Copiado!';
+          setTimeout(() => { btnShareNoteText.textContent = prev; }, 1600);
+        }
+      } else if (navigator.share) {
+        await navigator.share({ title: `Nota · ${book.title}`, text });
+      }
+    } catch {
+      // Ignorar
+    }
+  }
+
+  // =========================================================
   // MODALES Y POPOVER
   // =========================================================
   function openModal(modal) {
@@ -1107,6 +1336,36 @@
 
   if (btnSongToggle) btnSongToggle.addEventListener('click', () => musicPlayer.toggle());
   if (btnMusicTop) btnMusicTop.addEventListener('click', () => musicPlayer.toggle());
+
+  // Eventos de notas decorables y compartir
+  if (btnNotesTop && bookNotesSection) {
+    btnNotesTop.addEventListener('click', () => {
+      const y = bookNotesSection.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      setTimeout(() => bookNoteTextarea && bookNoteTextarea.focus(), 350);
+    });
+  }
+
+  if (bookNoteTextarea) {
+    bookNoteTextarea.addEventListener('input', () => {
+      persistCurrentNote({ text: bookNoteTextarea.value });
+    });
+  }
+
+  document.querySelectorAll('.note-swatch').forEach((btn) => {
+    btn.addEventListener('click', () => persistCurrentNote({ theme: btn.dataset.noteTheme }));
+  });
+
+  document.querySelectorAll('.sticker-btn').forEach((btn) => {
+    btn.addEventListener('click', () => persistCurrentNote({ sticker: btn.dataset.sticker }));
+  });
+
+  document.querySelectorAll('.note-font-btn').forEach((btn) => {
+    btn.addEventListener('click', () => persistCurrentNote({ font: btn.dataset.noteFont }));
+  });
+
+  if (btnShareNoteImage) btnShareNoteImage.addEventListener('click', shareCurrentNoteAsImage);
+  if (btnShareNoteText) btnShareNoteText.addEventListener('click', shareCurrentNoteAsText);
 
   // Modo inmersivo
   if (btnImmersiveTop) {

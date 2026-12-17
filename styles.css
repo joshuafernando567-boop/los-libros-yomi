@@ -2052,6 +2052,251 @@ body.immersive-reading .immersive-exit-pill {
 }
 
 /* =========================================================
+   APARTADO DE NOTAS DECORABLES POR LIBRO
+   ========================================================= */
+.book-notes-section {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.notes-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.notes-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.notes-heading {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  margin: 2px 0 0;
+}
+
+.notes-saved-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.note-paper-card {
+  border-radius: 18px;
+  padding: 18px;
+  border: 1.5px solid rgba(230, 185, 100, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.note-paper-card[data-note-theme="royal"] {
+  background: linear-gradient(145deg, #2d1457, #562891);
+  color: #f9f3ff;
+}
+.note-paper-card[data-note-theme="parchment"] {
+  background: linear-gradient(145deg, #fbf0d9, #edd8ad);
+  color: #342412;
+  border-color: rgba(184, 129, 40, 0.55);
+}
+.note-paper-card[data-note-theme="rose"] {
+  background: linear-gradient(145deg, #4b1535, #8f2d56);
+  color: #fff2f6;
+}
+.note-paper-card[data-note-theme="emerald"] {
+  background: linear-gradient(145deg, #103b31, #1e6b52);
+  color: #eefcf6;
+}
+.note-paper-card[data-note-theme="midnight"] {
+  background: linear-gradient(145deg, #0d1326, #1f2e57);
+  color: #eef4ff;
+}
+.note-paper-card[data-note-theme="ivory"] {
+  background: #ffffff;
+  color: #211c29;
+  border-color: rgba(108, 53, 167, 0.28);
+}
+
+.note-paper-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.note-sticker-display {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.note-paper-book {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  text-align: right;
+}
+
+.note-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: vertical;
+  min-height: 110px;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-family: var(--font-reading);
+}
+
+.note-textarea::placeholder {
+  color: inherit;
+  opacity: 0.55;
+}
+
+.note-paper-card[data-note-font="display"] .note-textarea {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+}
+.note-paper-card[data-note-font="sans"] .note-textarea {
+  font-family: var(--font-ui);
+  font-size: 0.96rem;
+}
+
+.note-paper-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+.note-paper-card[data-note-theme="parchment"] .note-paper-footer,
+.note-paper-card[data-note-theme="ivory"] .note-paper-footer {
+  border-top-color: rgba(40, 28, 16, 0.14);
+}
+
+.note-decor-controls {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.decor-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.note-theme-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.note-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.note-swatch.active {
+  border-color: var(--gold);
+  transform: scale(1.12);
+}
+.note-swatch[data-note-theme="royal"] { background: linear-gradient(135deg, #2d1457, #562891); }
+.note-swatch[data-note-theme="parchment"] { background: linear-gradient(135deg, #fbf0d9, #e4c68e); }
+.note-swatch[data-note-theme="rose"] { background: linear-gradient(135deg, #4b1535, #8f2d56); }
+.note-swatch[data-note-theme="emerald"] { background: linear-gradient(135deg, #103b31, #1e6b52); }
+.note-swatch[data-note-theme="midnight"] { background: linear-gradient(135deg, #0d1326, #1f2e57); }
+.note-swatch[data-note-theme="ivory"] { background: #ffffff; border: 1px solid var(--border); }
+
+.note-sticker-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sticker-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sticker-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+.note-font-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.note-font-btn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.note-font-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.note-share-row {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.note-share-btn {
+  flex: 1;
+  min-width: 190px;
+  padding: 11px 16px;
+  font-size: 0.88rem;
+}
+
+.note-copy-btn {
+  padding: 11px 16px;
+  font-size: 0.88rem;
+}
+
+/* =========================================================
    RESPONSIVE PARA PANTALLAS MEDIANAS / TABLET / DESKTOP
    ========================================================= */
 @media (min-width: 600px) {
