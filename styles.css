@@ -84,6 +84,14 @@ html[data-font-size="xl"] {
   --read-line-height: 1.88;
 }
 
+html[data-reading-leading="wide"] {
+  --read-line-height: 2.05;
+}
+
+html[data-reading-font="sans"] .chapter-body p {
+  font-family: var(--font-ui);
+}
+
 /* =========================================================
    RESET Y BASE MOBILE-FIRST
    ========================================================= */
@@ -1769,6 +1777,278 @@ html[data-theme="dark"] .physical-page {
 .vs-text span {
   color: var(--text-muted);
   font-size: 0.83rem;
+}
+
+/* =========================================================
+   FILTROS, PROGRESO EN TARJETAS, OFFLINE, INMERSIVO Y CARTA
+   ========================================================= */
+.library-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.filter-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.filter-chip.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.book-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.book-progress-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.book-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.book-progress-pct {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.book-status-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.book-status-badge.done {
+  background: var(--gold-soft);
+  color: var(--text);
+}
+
+.offline-box {
+  margin-bottom: 18px;
+}
+
+.offline-btn {
+  font-size: 0.86rem;
+  padding: 10px 18px;
+}
+
+.offline-status {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+  min-height: 1.1em;
+}
+
+/* Modo lectura inmersivo */
+body.immersive-reading .reader-topbar {
+  display: none;
+}
+
+.immersive-exit-pill {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 14px;
+  z-index: 45;
+  display: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  font-size: 0.76rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+body.immersive-reading .immersive-exit-pill {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Ajustes extra */
+.settings-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mini-seg-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.seg-btn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toggle-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.toggle-pill[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* Tiempo de lectura y frases favoritas */
+.chapter-read-time {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin: -10px 0 18px;
+}
+
+.chapter-body p {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.chapter-body p.favorited {
+  background: var(--gold-soft);
+  padding: 6px 10px;
+  border-left: 3px solid var(--gold);
+}
+
+.sheet-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 0 4px;
+}
+
+.sheet-tab {
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sheet-tab.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Carta de regalo inicial */
+.gift-letter-card {
+  position: relative;
+  width: calc(100% - 32px);
+  max-width: 440px;
+  margin: auto;
+  background: radial-gradient(circle at 50% 0%, #371b63 0%, #190e30 70%);
+  border: 1.5px solid rgba(230, 185, 100, 0.5);
+  border-radius: 24px;
+  padding: 32px 24px 26px;
+  text-align: center;
+  color: #f8f2ff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: fadeIn 0.25s ease;
+}
+
+.gift-letter-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 1.5rem;
+  color: #d8c7f0;
+  padding: 4px 8px;
+}
+
+.gift-envelope-seal {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  background: linear-gradient(135deg, #f6d583, #c9963b);
+  color: #1d1138;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(243, 200, 106, 0.45);
+}
+
+.gift-letter-kicker {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f6d583;
+  margin-bottom: 6px;
+}
+
+.gift-letter-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin: 0 0 14px;
+  color: #fff6db;
+}
+
+.gift-letter-body {
+  font-family: var(--font-reading);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: #e9dff7;
+  margin: 0 0 16px;
+}
+
+.gift-letter-sign {
+  font-family: var(--font-reading);
+  font-style: italic;
+  color: #f6d583;
+  margin: 0 0 22px;
 }
 
 /* =========================================================

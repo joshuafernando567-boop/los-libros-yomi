@@ -13,7 +13,8 @@
   <meta name="description" content="Una colección interactiva de 12 libros pensada como regalo para leer en iPhone." />
 
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
 
   <!-- Tipografías Google Fonts: Cinzel (cuentos Disney), Lora (lectura), Inter (UI) -->
@@ -111,9 +112,9 @@
             </svg>
             <span id="continue-label">Continuar leyendo</span>
           </button>
-          <a href="#indice-libros" class="btn-secondary">
-            Explorar los 12 libros
-          </a>
+          <button class="btn-secondary" id="btn-open-gift-letter">
+            💌 Ver carta de regalo
+          </button>
         </div>
       </section>
 
@@ -155,6 +156,12 @@
             <h2 class="section-title">✦ Biblioteca Real ✦</h2>
             <p class="section-subtitle">12 libros ilustrados · Toca cualquiera para abrir el cuento</p>
           </div>
+          <div class="library-filters" id="library-filters" role="tablist" aria-label="Filtrar libros">
+            <button type="button" class="filter-chip active" data-filter="all">Todos</button>
+            <button type="button" class="filter-chip" data-filter="reading">Leyendo</button>
+            <button type="button" class="filter-chip" data-filter="unread">Por leer</button>
+            <button type="button" class="filter-chip" data-filter="done">Terminados</button>
+          </div>
         </div>
 
         <div class="books-grid" id="books-grid">
@@ -163,7 +170,13 @@
       </section>
 
       <footer class="home-footer">
-        <p>Hecho con cariño para leerse cómodo en iPhone.</p>
+        <div class="offline-box">
+          <button type="button" class="btn-secondary offline-btn" id="btn-offline-download">
+            📥 Guardar los 12 libros para leer sin internet
+          </button>
+          <p class="offline-status" id="offline-status"></p>
+        </div>
+        <p>Hecho con cariño para Yomi · Lectura cómoda en iPhone.</p>
         <button class="link-btn" id="btn-open-safari-modal">Ver guía para agregar a pantalla de inicio</button>
       </footer>
     </main>
@@ -193,16 +206,21 @@
         </span>
       </button>
 
-      <!-- Botones de música, separador y ajustes de lectura -->
+      <!-- Botones de música, separador, inmersivo y ajustes de lectura -->
       <div class="reader-topbar-actions">
         <button class="icon-btn" id="btn-music-top" aria-label="Reproducir o pausar música" title="Música del libro">
           <svg class="icon-music-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
           </svg>
         </button>
-        <button class="icon-btn" id="btn-bookmark-top" aria-label="Mis separadores" title="Separadores">
+        <button class="icon-btn" id="btn-bookmark-top" aria-label="Mis separadores y frases" title="Separadores y frases">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-immersive-top" aria-label="Modo lectura inmersivo" title="Ocultar barra">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
           </svg>
         </button>
         <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes de lectura">
@@ -211,7 +229,11 @@
       </div>
     </header>
 
-    <!-- Panel desplegable de ajustes (Tamaño de letra + Modo Claro/Oscuro) -->
+    <button type="button" class="immersive-exit-pill" id="btn-exit-immersive" aria-label="Mostrar controles">
+      Mostrar menú ▾
+    </button>
+
+    <!-- Panel desplegable de ajustes (Tamaño, Fuente, Interlineado, Tema y Sonido) -->
     <div class="settings-popover" id="settings-popover" aria-hidden="true">
       <div class="settings-row">
         <span class="settings-label">Tamaño de letra</span>
@@ -229,6 +251,26 @@
           <button class="theme-pill" data-theme-choice="sepia">Sepia</button>
           <button class="theme-pill" data-theme-choice="dark">Oscuro</button>
         </div>
+      </div>
+      <div class="settings-row settings-two-col">
+        <div>
+          <span class="settings-label">Tipografía</span>
+          <div class="mini-seg-controls">
+            <button class="seg-btn" data-font-choice="serif">Clásica</button>
+            <button class="seg-btn" data-font-choice="sans">Moderna</button>
+          </div>
+        </div>
+        <div>
+          <span class="settings-label">Interlineado</span>
+          <div class="mini-seg-controls">
+            <button class="seg-btn" data-leading-choice="normal">Normal</button>
+            <button class="seg-btn" data-leading-choice="wide">Amplio</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-row settings-toggle-row">
+        <span class="settings-label" style="margin:0;">Sonido al pasar página</span>
+        <button type="button" class="toggle-pill" id="btn-toggle-page-sound" aria-pressed="true">Activado</button>
       </div>
     </div>
 
@@ -356,17 +398,22 @@
   </div>
 
   <!-- =========================================================
-       MODAL: MIS SEPARADORES DE LECTURA
+       MODAL: MIS SEPARADORES Y FRASES FAVORITAS
        ========================================================= -->
   <div class="modal-backdrop" id="bookmarks-modal" aria-hidden="true">
     <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div>
-          <h2 id="bookmarks-modal-title">Mis Separadores</h2>
-          <p class="sheet-subtitle">Retoma exactamente donde te quedaste</p>
+          <h2 id="bookmarks-modal-title">Separadores y Frases</h2>
+          <p class="sheet-subtitle">Toca un párrafo al leer para guardarlo como frase favorita</p>
         </div>
         <button class="icon-btn" id="btn-close-bookmarks" aria-label="Cerrar separadores">&times;</button>
+      </div>
+
+      <div class="sheet-tabs" role="tablist">
+        <button type="button" class="sheet-tab active" id="tab-bookmarks" data-tab="bookmarks">🔖 Separadores</button>
+        <button type="button" class="sheet-tab" id="tab-favorites" data-tab="favorites">✨ Frases favoritas</button>
       </div>
 
       <div class="bookmark-create-box" id="bookmark-create-box" style="display: none;">
@@ -378,8 +425,25 @@
       </div>
 
       <div class="sheet-list" id="bookmarks-list">
-        <!-- Lista de separadores guardados -->
+        <!-- Lista de separadores o frases favoritas -->
       </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CARTA DE REGALO PARA YOMI
+       ========================================================= -->
+  <div class="modal-backdrop" id="gift-letter-modal" aria-hidden="true">
+    <div class="gift-letter-card" role="dialog" aria-modal="true" aria-labelledby="gift-letter-title">
+      <button class="gift-letter-close" id="btn-close-gift-letter" aria-label="Cerrar carta">&times;</button>
+      <div class="gift-envelope-seal">✦</div>
+      <span class="gift-letter-kicker">Un regalo especial</span>
+      <h2 class="gift-letter-title" id="gift-letter-title">Para Yomi</h2>
+      <p class="gift-letter-body">
+        Armé esta pequeña biblioteca digital pensando en ti, para que tengas los doce libros de <em>Villanos de Disney</em> siempre a la mano en tu iPhone, con música al abrir cada historia, separadores para que nunca pierdas tu página y tus frases favoritas guardadas.
+      </p>
+      <p class="gift-letter-sign">Disfruta cada capítulo a tu ritmo. ✦</p>
+      <button type="button" class="btn-primary full-width" id="btn-enter-library">Abrir biblioteca</button>
     </div>
   </div>
 
