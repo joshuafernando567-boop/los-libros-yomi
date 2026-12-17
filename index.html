@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-font-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>Los Libros Yomi</title>
+
+  <!-- Configuración Web App para iPhone / Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Los Libros Yomi" />
+  <meta name="theme-color" content="#fffaf6" id="meta-theme-color" />
+  <meta name="description" content="Una colección interactiva de 12 libros pensada como regalo para leer en iPhone." />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+
+  <!-- Tipografías Google Fonts: Cinzel (cuentos Disney), Lora (lectura), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de progreso de lectura (solo visible en modo lectura) -->
+  <div class="reading-progress-track" id="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" id="reading-progress-bar"></div>
+  </div>
+
+  <!-- =========================================================
+       OVERLAY DE APERTURA 3D DE LIBRO FÍSICO
+       ========================================================= -->
+  <div class="book-open-overlay" id="book-open-overlay" aria-hidden="true">
+    <div class="book-3d-stage">
+      <div class="book-3d-page-under">
+        <div class="page-under-lines">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="book-3d-cover" id="book-3d-cover">
+        <img id="book-3d-cover-img" src="" alt="" />
+        <div class="book-3d-spine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VISTA 1: PORTADA DE REGALO E ÍNDICE GENERAL
+       ========================================================= -->
+  <div id="view-home" class="view active">
+    <header class="home-topbar">
+      <div class="brand-pill">
+        <span class="brand-crown" aria-hidden="true">✦</span>
+        <span>Los Libros Yomi</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-open-bookmarks-home" aria-label="Mis separadores" title="Mis separadores">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-safari-guide-top" aria-label="Cómo guardar en iPhone" title="Guardar en pantalla de inicio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-theme-home" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="home-container">
+      <!-- Portada de regalo estilo cuento Disney -->
+      <section class="gift-hero">
+        <div class="magic-sparkles" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+        </div>
+        <div class="castle-crest" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 54h44" />
+            <path d="M16 54V32l4-6 4 6v22" />
+            <path d="M40 54V32l4-6 4 6v22" />
+            <path d="M24 54V26l8-14 8 14v28" />
+            <path d="M29 54v-9a3 3 0 0 1 6 0v9" />
+            <path d="M32 6l1.5 3 3 .5-2.2 2.1.5 3L32 13.2l-2.8 1.4.5-3L27.5 9.5l3-.5L32 6z" fill="currentColor" stroke="none" />
+            <circle cx="14" cy="18" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="50" cy="18" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="gift-ribbon">Edición Regalo · 12 Libros</div>
+        <h1 class="gift-title">Los Libros Yomi</h1>
+        <p class="gift-subtitle-ornament">~ Villanos de Disney · El otro lado del cuento ~</p>
+        <p class="gift-dedication">
+          Doce historias completas para leer a tu ritmo en iPhone. Cada libro incluye su presentación especial, una canción alusiva y lectura cómoda capítulo a capítulo.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="btn-continue-reading" style="display: none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+            <span id="continue-label">Continuar leyendo</span>
+          </button>
+          <a href="#indice-libros" class="btn-secondary">
+            Explorar los 12 libros
+          </a>
+        </div>
+      </section>
+
+      <!-- Guía visual rápida para Safari en iPhone -->
+      <section class="safari-banner" id="safari-banner">
+        <div class="safari-banner-header">
+          <div class="safari-banner-title">
+            <span class="safari-badge">Tip iPhone</span>
+            <strong>Guárdala como app en tu pantalla de inicio</strong>
+          </div>
+          <button class="safari-close" id="btn-dismiss-banner" aria-label="Ocultar aviso">&times;</button>
+        </div>
+        <div class="safari-steps-inline">
+          <div class="safari-step-pill">
+            <span class="step-num">1</span>
+            <span>Abre en <strong>Safari</strong></span>
+          </div>
+          <div class="safari-step-arrow">→</div>
+          <div class="safari-step-pill">
+            <span class="step-num">2</span>
+            <span>Toca <strong>Compartir</strong>
+              <svg class="inline-share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+            </span>
+          </div>
+          <div class="safari-step-arrow">→</div>
+          <div class="safari-step-pill">
+            <span class="step-num">3</span>
+            <span><strong>Agregar a inicio</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Índice general de los 12 libros -->
+      <section class="index-section" id="indice-libros">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">✦ Biblioteca Real ✦</h2>
+            <p class="section-subtitle">12 libros ilustrados · Toca cualquiera para abrir el cuento</p>
+          </div>
+        </div>
+
+        <div class="books-grid" id="books-grid">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <p>Hecho con cariño para leerse cómodo en iPhone.</p>
+        <button class="link-btn" id="btn-open-safari-modal">Ver guía para agregar a pantalla de inicio</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VISTA 2: LECTOR ESTILO WATTPAD
+       ========================================================= -->
+  <div id="view-reader" class="view">
+    <!-- Barra superior fija de lectura -->
+    <header class="reader-topbar" id="reader-topbar">
+      <button class="reader-nav-btn" id="btn-back-index" aria-label="Volver al índice general">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>Índice</span>
+      </button>
+
+      <!-- Selector rápido de los 12 libros -->
+      <button class="book-switcher-btn" id="btn-open-switcher" aria-label="Cambiar de libro">
+        <span class="switcher-kicker" id="reader-book-num">Libro 1 de 12</span>
+        <span class="switcher-title-row">
+          <span class="switcher-title" id="reader-book-title">Título del libro</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Botones de música, separador y ajustes de lectura -->
+      <div class="reader-topbar-actions">
+        <button class="icon-btn" id="btn-music-top" aria-label="Reproducir o pausar música" title="Música del libro">
+          <svg class="icon-music-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-bookmark-top" aria-label="Mis separadores" title="Separadores">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes de lectura">
+          <span class="aa-label">Aa</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Panel desplegable de ajustes (Tamaño de letra + Modo Claro/Oscuro) -->
+    <div class="settings-popover" id="settings-popover" aria-hidden="true">
+      <div class="settings-row">
+        <span class="settings-label">Tamaño de letra</span>
+        <div class="font-size-controls" role="group" aria-label="Tamaño de letra">
+          <button class="size-btn" data-size="sm">A-</button>
+          <button class="size-btn" data-size="md">Normal</button>
+          <button class="size-btn" data-size="lg">A+</button>
+          <button class="size-btn" data-size="xl">A++</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">Tema</span>
+        <div class="theme-controls" role="group" aria-label="Tema de lectura">
+          <button class="theme-pill" data-theme-choice="light">Claro</button>
+          <button class="theme-pill" data-theme-choice="sepia">Sepia</button>
+          <button class="theme-pill" data-theme-choice="dark">Oscuro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido principal del libro -->
+    <main class="reader-main" id="reader-main">
+      <article class="reader-article">
+
+        <!-- 1. PRESENTACIÓN DEL LIBRO -->
+        <section class="book-presentation" id="book-presentation">
+          <div class="presentation-hero-row">
+            <div class="presentation-cover-wrap">
+              <img id="pres-cover-img" src="" alt="Portada del libro" />
+              <div class="presentation-cover-spine"></div>
+            </div>
+            <div class="presentation-hero-info">
+              <div class="presentation-cover-badge" id="pres-badge">Libro 01</div>
+              <h1 class="presentation-title" id="pres-title">Título del libro</h1>
+              <p class="presentation-subtitle" id="pres-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="dedication-card">
+            <div class="dedication-label">Dedicatoria</div>
+            <p class="dedication-text" id="pres-dedication"></p>
+          </div>
+
+          <div class="synopsis-block">
+            <h2 class="block-heading">Presentación y sinopsis</h2>
+            <p class="synopsis-text" id="pres-synopsis"></p>
+            <p class="context-text" id="pres-context"></p>
+          </div>
+        </section>
+
+        <!-- 2. CANCIÓN ALUSIVA (REPRODUCTOR INTEGRADO) -->
+        <section class="song-card" id="song-card">
+          <div class="song-card-top">
+            <div class="song-vinyl" id="song-vinyl" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <div class="song-meta">
+              <span class="song-kicker">Canción alusiva</span>
+              <h3 class="song-title" id="song-title">Nombre de la canción</h3>
+              <p class="song-artist" id="song-artist">Artista</p>
+            </div>
+          </div>
+          <p class="song-note" id="song-note"></p>
+          <div class="song-player-bar">
+            <button type="button" class="song-play-btn" id="btn-song-toggle">
+              <span id="song-play-icon">❚❚</span>
+              <span id="song-play-label">Pausar música</span>
+            </button>
+            <div class="song-eq" id="song-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Barra rápida de separador del libro -->
+        <section class="bookmark-bar" id="bookmark-bar">
+          <div class="bookmark-bar-info" id="bookmark-status-text">
+            Guarda un separador en la página donde te quedes.
+          </div>
+          <div class="bookmark-bar-actions">
+            <button type="button" class="bookmark-action-btn" id="btn-go-bookmark" style="display: none;">
+              Ir a mi separador
+            </button>
+            <button type="button" class="bookmark-action-btn primary" id="btn-save-bookmark">
+              🔖 Poner separador aquí
+            </button>
+          </div>
+        </section>
+
+        <!-- Navegación rápida de capítulos si el libro tiene varios -->
+        <nav class="chapter-pills-nav" id="chapter-pills-nav" aria-label="Capítulos del libro"></nav>
+
+        <!-- 3. CUERPO DE LECTURA (CAPÍTULOS) -->
+        <section class="chapters-container" id="chapters-container">
+          <!-- Renderizado dinámico de capítulos -->
+        </section>
+
+        <!-- Navegación al final del libro -->
+        <footer class="reader-footer-nav">
+          <div class="end-divider">✦ ✦ ✦</div>
+          <div class="footer-nav-buttons">
+            <button class="nav-book-btn" id="btn-prev-book">
+              <span class="nav-dir">← Libro anterior</span>
+              <span class="nav-name" id="prev-book-name"></span>
+            </button>
+            <button class="nav-book-btn nav-next" id="btn-next-book">
+              <span class="nav-dir">Siguiente libro →</span>
+              <span class="nav-name" id="next-book-name"></span>
+            </button>
+          </div>
+          <button class="btn-back-home-full" id="btn-back-home-bottom">
+            Volver al Índice General
+          </button>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL: SELECTOR RÁPIDO DE LOS 12 LIBROS
+       ========================================================= -->
+  <div class="modal-backdrop" id="switcher-modal" aria-hidden="true">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="switcher-modal-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="switcher-modal-title">Ir a un libro</h2>
+          <p class="sheet-subtitle">Selector rápido de los 12 libros</p>
+        </div>
+        <button class="icon-btn" id="btn-close-switcher" aria-label="Cerrar selector">&times;</button>
+      </div>
+      <div class="sheet-list" id="switcher-list">
+        <!-- Lista de los 12 libros -->
+      </div>
+      <div class="sheet-footer">
+        <button class="btn-secondary full-width" id="btn-switcher-to-index">Volver a la Portada e Índice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: MIS SEPARADORES DE LECTURA
+       ========================================================= -->
+  <div class="modal-backdrop" id="bookmarks-modal" aria-hidden="true">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="bookmarks-modal-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="bookmarks-modal-title">Mis Separadores</h2>
+          <p class="sheet-subtitle">Retoma exactamente donde te quedaste</p>
+        </div>
+        <button class="icon-btn" id="btn-close-bookmarks" aria-label="Cerrar separadores">&times;</button>
+      </div>
+
+      <div class="bookmark-create-box" id="bookmark-create-box" style="display: none;">
+        <label for="bookmark-note-input" class="bookmark-input-label">Crear separador en esta página</label>
+        <div class="bookmark-input-row">
+          <input type="text" id="bookmark-note-input" class="bookmark-input" maxlength="60" placeholder="Nota opcional (ej. Antes de dormir)" />
+          <button type="button" class="btn-primary bookmark-save-confirm" id="btn-confirm-bookmark">Guardar</button>
+        </div>
+      </div>
+
+      <div class="sheet-list" id="bookmarks-list">
+        <!-- Lista de separadores guardados -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: GUÍA VISUAL SAFARI (AGREGAR A INICIO)
+       ========================================================= -->
+  <div class="modal-backdrop" id="safari-modal" aria-hidden="true">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="safari-modal-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="safari-modal-title">Guardar en tu iPhone</h2>
+          <p class="sheet-subtitle">Léela como una app sin barras del navegador</p>
+        </div>
+        <button class="icon-btn" id="btn-close-safari" aria-label="Cerrar guía">&times;</button>
+      </div>
+      <div class="safari-modal-body">
+        <ol class="safari-visual-steps">
+          <li>
+            <div class="vs-icon">1</div>
+            <div class="vs-text">
+              <strong>Abre esta página en Safari</strong>
+              <span>Si la abriste desde WhatsApp o Instagram, toca el ícono de brújula o "Abrir en Safari".</span>
+            </div>
+          </li>
+          <li>
+            <div class="vs-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="vs-text">
+              <strong>Toca el botón "Compartir"</strong>
+              <span>Es el cuadrado con la flecha hacia arriba en la barra inferior de Safari.</span>
+            </div>
+          </li>
+          <li>
+            <div class="vs-icon">+</div>
+            <div class="vs-text">
+              <strong>Elige "Agregar a inicio"</strong>
+              <span>Desliza hacia abajo en el menú, toca <em>Agregar a inicio</em> y luego <em>Agregar</em>.</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="sheet-footer">
+        <button class="btn-primary full-width" id="btn-safari-ok">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/books.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Los Libros Yomi",
+  "short_name": "Los Libros Yomi",
+  "description": "Colección interactiva de 12 libros de Villanos de Disney pensada como regalo para leer en iPhone.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e0c18",
+  "theme_color": "#6c35a7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
